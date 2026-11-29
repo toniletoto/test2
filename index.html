@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ministère de la Justice | Accueil et Contact</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="top-line"></div>
+
+    <header class="header">
+        <div class="header-container">
+
+            <a href="#accueil" class="republic-logo" data-section-target="accueil">
+                <div class="flag">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <strong>RÉPUBLIQUE<br>FRANÇAISE</strong>
+                <small>Liberté • Égalité • Fraternité</small>
+            </a>
+
+            <div class="header-separator"></div>
+
+            <div class="institution">
+                <span class="institution-label">PORTAIL INSTITUTIONNEL</span>
+                <h1>Ministère de la Justice</h1>
+                <p>Tribunal Judiciaire de Marseille</p>
+            </div>
+
+        </div>
+
+        <nav class="navigation" aria-label="Navigation principale">
+            <div class="nav-container">
+                <a href="#accueil" class="nav-link active" data-section-target="accueil">
+                    <span class="nav-dot"></span>
+                    Accueil
+                </a>
+                <a href="#contacter" class="nav-link" data-section-target="contacter">
+                    <span class="nav-dot"></span>
+                    Contacter
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <section id="section-accueil" class="page-section active" aria-label="Présentation de la juridiction">
+            <div class="hero-card" data-reveal>
+                <p class="hero-kicker">JURIDICTION JUDICIAIRE — RESSORT D'AIX-EN-PROVENCE</p>
+                <h2 class="hero-title">Tribunal Judiciaire de Marseille</h2>
+                <p class="hero-description">
+                    Juridiction de première instance de droit commun, le Tribunal Judiciaire de Marseille assure le service public de la justice au quotidien. Effectuez vos demandes de rendez-vous, déposez votre candidature et suivez l'avancement de vos démarches en direct.
+                </p>
+                <div class="hero-actions">
+                    <button type="button" class="btn btn-primary" data-go-contact>
+                        Prendre rendez-vous
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-contacter" class="page-section" aria-label="Contacter et prise de rendez-vous">
+            <div class="card contact-card" data-reveal>
+                <p class="hero-kicker">PRISE DE RENDEZ-VOUS</p>
+                <h2 class="section-heading">Formulaire de demande de rendez-vous</h2>
+                <p class="section-subtitle">
+                    À l'envoi, votre demande est ajoutée aux données et le fichier <code>datardv.json</code> est sauvegardé automatiquement.
+                </p>
+
+                <form id="rdvForm" class="rdv-form" novalidate>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nom">Nom <span aria-hidden="true">*</span></label>
+                            <input type="text" id="nom" name="nom" placeholder="Ex. Dupont" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prenom">Prénom <span aria-hidden="true">*</span></label>
+                            <input type="text" id="prenom" name="prenom" placeholder="Ex. Camille" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pseudoDiscord">Pseudo Discord <span aria-hidden="true">*</span></label>
+                            <input type="text" id="pseudoDiscord" name="pseudoDiscord" placeholder="Ex. lunox_67_" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="telephone">Téléphone</label>
+                            <input type="tel" id="telephone" name="telephone" placeholder="06 12 34 56 78">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="service">Service concerné <span aria-hidden="true">*</span></label>
+                            <select id="service" name="service" required>
+                                <option value="">Sélectionner un service</option>
+                                <option value="Greffe civil">Greffe civil</option>
+                                <option value="Affaires familiales (JAF)">Affaires familiales (JAF)</option>
+                                <option value="Bureau d'aide juridictionnelle">Bureau d'aide juridictionnelle</option>
+                                <option value="Accueil / Renseignements généraux">Accueil / Renseignements généraux</option>
+                                <option value="Recrutement / Candidature">Recrutement / Candidature</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dateRdv">Date souhaitée <span aria-hidden="true">*</span></label>
+                            <input type="date" id="dateRdv" name="dateRdv" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="motif">Motif / Objet de la démarche <span aria-hidden="true">*</span></label>
+                        <textarea id="motif" name="motif" rows="4" placeholder="Précisez l'objet de votre rendez-vous ou la référence de votre dossier..." required></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            Envoyer et enregistrer (datardv.json)
+                        </button>
+                        <button type="button" id="downloadJsonBtn" class="btn btn-secondary">
+                            Télécharger datardv.json
+                        </button>
+                    </div>
+
+                    <p id="formFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+
+            <div class="footer-brand">
+                <div class="footer-flag">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <strong>RÉPUBLIQUE FRANÇAISE</strong>
+            </div>
+
+            <div class="footer-bottom">
+                <span>Maquette institutionnelle non officielle</span>
+                <span>Ministère de la Justice — Démonstration</span>
+                <span>© 2026</span>
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
